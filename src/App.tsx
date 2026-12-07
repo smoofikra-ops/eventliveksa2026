@@ -1502,18 +1502,6 @@ const FAQ = () => {
 
   return (
     <SectionWrapper id="faq" className=" py-8 md:py-16 ">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": faqs.map(faq => ({
-          "@type": "Question",
-          "name": faq.q,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.a
-          }
-        }))
-      })}} />
       <div className="text-center mb-16">
         <ScrollReveal type="fade-down" distance={20}>
           <h2 className="text-2xl sm:text-3xl md:text-[40px] font-semibold mb-6 title-accent-center text-white truncate w-full max-w-full block">{t("nav.faq")}</h2>
@@ -2122,10 +2110,10 @@ const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
             </button>
             <div className={`mt-4 md:mt-0 overflow-hidden transition-all duration-300 ${openSection === 'services' ? 'max-h-96' : 'max-h-0 md:max-h-full'}`}>
               <HoverLinkGroup id={`footer-group-${Math.random()}`} links={[
-                { label: t("footer.service1"), href: "#" },
-                { label: t("footer.service2"), href: "#" },
-                { label: t("footer.service3"), href: "#" },
-                { label: t("footer.service4"), href: "#" }
+                { label: t("footer.service1"), href: "/services/photography" },
+                { label: t("footer.service2"), href: "/services/videography" },
+                { label: t("footer.service3"), href: "/services/live-streaming" },
+                { label: t("footer.service4"), href: "/services/conferences" }
               ]} />
             </div>
           </div>
@@ -2192,7 +2180,7 @@ const Footer = ({ socialLinks }: { socialLinks: SocialLink[] }) => {
           <div className="flex flex-col md:flex-row w-full items-center justify-between gap-4">
             <p>© {new Date().getFullYear()} EventLive KSA. {t("footer.rights")}</p>
             <div className="flex gap-4 items-center">
-              <a href="https://eventliveksa.com" target="_blank" rel="noopener noreferrer" className="hover:text-amber-500 transition-colors">eventliveksa.com</a>
+              <a href="https://www.eventliveksa.com/" target="_blank" rel="noopener noreferrer" className="hover:text-amber-500 transition-colors">eventliveksa.com</a>
               <span className="text-white/20">|</span>
               <button onClick={(e) => { e.preventDefault(); setIsTermsOpen(true); }} className="hover:text-amber-500 transition-colors">{t("footer.terms")}</button>
               <span className="text-white/20">|</span>
@@ -2960,20 +2948,6 @@ export default function App() {
   return (
     <ActiveSceneProvider>
     <div className="font-sans selection:bg-amber-500/30 selection:text-amber-500 text-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "EventLive KSA",
-        "image": "https://nmolabs-cdn.b-cdn.net/eventlive/brand/logos/eventlive-logo-03.png",
-        "url": "https://eventliveksa.com",
-        "description": "شركة سعودية متخصصة في خدمات التصوير الفوتوغرافي والفيديو والبث المباشر للفعاليات والمؤتمرات.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "الرياض",
-          "addressCountry": "SA"
-        },
-        "sameAs": data.socialLinks.map(link => link.url).filter(Boolean)
-      })}} />
 
       <AnnouncementBanner />
       <ScrollProgress />

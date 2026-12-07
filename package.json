@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build": "vite build && node scripts/seo-static-routes.mjs seo/routes.json dist && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "seo:extract": "node scripts/extract-routes.mjs --base http://localhost:4173 --site https://www.eventliveksa.com --paths \"/,/portfolio,/faq,/contact,/services/photography,/services/videography\" --out seo/routes.json && node seo/enrich.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
